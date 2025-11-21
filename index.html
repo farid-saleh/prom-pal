@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Products</title>
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6a7c92;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .plan-description {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 8px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .category-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .category-btn.active:hover {
+            background-color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark-color);
+        }
+
+        .product-description {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--secondary-color);
+        }
+
+        .discounted-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .product-link {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .product-link:hover {
+            background-color: #3a5ce5;
+        }
+
+        .add-product-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .add-product-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .add-product-btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        .plus-icon {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .add-link-form {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-top: 20px;
+            display: none;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .add-link-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .form-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .cancel-btn {
+            background-color: #f0f0f0;
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Premium Products</h1>
+            <p class="plan-description">Discover amazing products with exclusive discounts!</p>
+        </header>
+        
+        <div class="category-buttons">
+            <button class="category-btn active" data-category="all">All Products</button>
+            <button class="category-btn" data-category="tech">Tech</button>
+            <button class="category-btn" data-category="clothes">Clothes</button>
+            <button class="category-btn" data-category="books">Books</button>
+            <button class="category-btn" data-category="accessories">Accessories</button>
+            <button class="category-btn" data-category="other">Other</button>
+        </div>
+        
+        <div class="products-container">
+            <div class="products-grid">
+                <!-- Tech Products -->
+                <div class="product-card" data-category="tech">
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="MOVA Globe" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">MOVA Globe</h3>
+                        <p class="product-description">Rotating globe that moves with ambient light, no batteries needed.</p>
+                        <div class="product-price">
+                            <span class="original-price">$89.99</span>
+                            <span class="discounted-price">$80.99</span>
+                        </div>
+                        <a href="https://www.amazon.com/MOVA-P10-Pro-Ultra-360%C2%B0Obstacle/dp/B0DGR1VDTB?crid=1G4RP2GK77MOJ&dib=eyJ2IjoiMSJ9.tdH_gPf_gygavS7M_z0At8uAuHqxB-tacBWJeiRvm87D5dpKs5b_MKOctjtyV5d3yRgTyCjZAaahHr0_4luQWcAamHfBxsamRd-GvL2U-wuCzbbtIZdCRvBIs-2yT3e5IbtUN3WQ3_5o4zRLnCIdLVw26A3WcxxZX_oOiG5_5zwfE7wSzXZpQD5EwhodC3ZrcX0RUaO-1hE07DMYtBhDD8RRO_vqOU7WGvc8dYGyqLU.uOoFDoz0a0SRvL4ZsGtczLwCBjjeueK5nlt__g43yIg&dib_tag=se&keywords=tech&qid=1763220991&sprefix=tech%2Caps%2C323&sr=8-12-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1&linkCode=ll1&tag=farid0c4-20&linkId=e8ffaa55fa02911d83ad7ec12575d3f8&language=en_US&ref_=as_li_ss_tl" class="product-link" target="_blank">View Product</a>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="tech">
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1576097449790-54cbb45484e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Massage Gun" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Nekteck Massage Gun</h3>
+                        <p class="product-description">Percussion massage gun for muscle recovery and relaxation.</p>
+                        <div class="product-price">
+                            <span class="original-price">$79.99</span>
+                            <span class="discounted-price">$71.99</span>
+                        </div>
+                        <a href="https://www.amazon.com/Nekteck-Compression-Circulation-Adjustable-Intensity/dp/B07WYX1D4H?crid=1G4RP2GK77MOJ&dib=eyJ2IjoiMSJ9.tdH_gPf_gygavS7M_z0At8uAuHqxB-tacBWJeiRvm87D5dpKs5b_MKOctjtyV5d3yRgTyCjZAaahHr0_4luQWcAamHfBxsamRd-GvL2U-wuCzbbtIZdCRvBIs-2yT3e5IbtUN3WQ3_5o4zRLnCIdLVw26A3WcxxZX_oOiG5_5zwfE7wSzXZpQD5EwhodC3ZrcX0RUaO-1hE07DMYtBhDD8RRO_vqOU7WGvc8dYGyqLU.uOoFDoz0a0SRvL4ZsGtczLwCBjjeueK5nlt__g43yIg&dib_tag=se&keywords=tech&qid=1763221059&sprefix=tech%2Caps%2C323&sr=8-13&th=1&linkCode=ll1&tag=farid0c4-20&linkId=57093f969ab22e0dc303fa045076ee08&language=en_US&ref_=as_li_ss_tl" class="product-link" target="_blank">View Product</a>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="tech">
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Pixel Art Display" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Divoom Pixel Display</h3>
+                        <p class="product-description">LED pixel art display with customizable animations and Bluetooth speaker.</p>
+                        <div class="product-price">
+                            <span class="original-price">$69.99</span>
+                            <span class="discounted-price">$62.99</span>
+                        </div>
+                        <a href="https://www.amazon.com/Divoom-Times-Gate-Cyberpunk-Personalized/dp/B0CG1PXHRQ?crid=1G4RP2GK77MOJ&dib=eyJ2IjoiMSJ9.tdH_gPf_gygavS7M_z0At8uAuHqxB-tacBWJeiRvm87D5dpKs5b_MKOctjtyV5d3yRgTyCjZAaahHr0_4luQWcAamHfBxsamRd-GvL2U-wuCzbbtIZdCRvBIs-2yT3e5IbtUN3WQ3_5o4zRLnCIdLVw26A3WcxxZX_oOiG5_5zwfE7wSzXZpQD5EwhodC3ZrcX0RUaO-1hE07DMYtBhDD8RRO_vqOU7WGvc8dYGyqLU.uOoFDoz0a0SRvL4ZsGtczLwCBjjeueK5nlt__g43yIg&dib_tag=se&keywords=tech&qid=1763221059&sprefix=tech%2Caps%2C323&sr=8-18&th=1&linkCode=ll1&tag=farid0c4-20&linkId=a2f2e64c07ba3b4e094f701289f4036e&language=en_US&ref_=as_li_ss_tl" class="product-link" target="_blank">View Product</a>
+                    </div>
+                </div>
+                
+                <!-- Clothes Products -->
+                <div class="product-card" data-category="clothes">
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cyberpunk Hoodie" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Cyberpunk Hoodie</h3>
+                        <p class="product-description">Cool graphic hoodie with cyberpunk design elements.</p>
+                        <div class="product-price">
+                            <span class="original-price">$49.99</span>
+                            <span class="discounted-price">$44.99</span>
+                        </div>
+                        <a href="https://www.amazon.com/SANKILL-Novelty-Hoodies-Pullover-Sweatshirt/dp/B0BCYJ1JFH?crid=1OLDO13QQKSL6&dib=eyJ2IjoiMSJ9.WexfkEif2YgkG7SdZCKjHdAWxfkus3zcaW94PB7ESI8e6I46QpGc_SGM37juGcce0A_vbDPqasIB_-cgexr0VVl1F29Baa2aywql5udsVjq09U1EOy7M5XA4uz5Fa4xjOpg3Yln2xYYeeESo8o357deE6NtQZfIqSawhHozct2N5fWFRfyBeFDONhFORhFRISF91fk-DTMhO5kfSPll8VgcebBNJh2UwAU_bvDBOs1YT331BB-hq4CGWBK6HEjek7s2fJbt-qD00x2vNRrENNfMvMEjF9bq70TClGWFfkeU.grkryU94WPKF8tPQfdLyRzUQ880ZOoUJHBSlnmlW7ok&dib_tag=se&keywords=cool%2Bhoodies&qid=1763221478&sprefix=cool%2Bhoodie%2Caps%2C316&sr=8-3-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&psc=1&linkCode=ll1&tag=farid0c4-20&linkId=11b18df0e780722ef21bc431117127b0&language=en_US&ref_=as_li_ss_tl" class="product-link" target="_blank">View Product</a>
+                    </div>
+                </div>
+                
+                <!-- Books Products -->
+                <div class="product-card" data-category="books">
+                    <div class="discount-badge">FREE</div>
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Best Product Book" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">The Best Product Book</h3>
+                        <p class="product-description">Amazing book about the best products available - completely FREE!</p>
+                        <div class="product-price">
+                            <span class="original-price">$19.99</span>
+                            <span class="discounted-price">$0.00</span>
+                        </div>
+                        <a href="https://www.amazon.com/dp/B0F14PDX2Z" class="product-link" target="_blank">Get FREE Book</a>
+                    </div>
+                </div>
+                
+                <!-- Accessories Products -->
+                <div class="product-card" data-category="accessories">
+                    <div class="discount-badge">10% OFF</div>
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Backpack" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Laptop Backpack</h3>
+                        <p class="product-description">Water-resistant backpack with laptop compartment.</p>
+                        <div class="product-price">
+                            <span class="original-price">$79.99</span>
+                            <span class="discounted-price">$71.99</span>
+                        </div>
+                        <a href="https://www.amazon.com/Iefil-Sunflower-Gifts-Women-Anniversary/dp/B0F4X16TW4?crid=2EWOZZE96PNOT&dib=eyJ2IjoiMSJ9.J5e7adDLbfRsD4nadObF7g.IJ7CZwiVLwcU79DlJ6A1C_OFjLuUR4GA8tR40tLbL2w&dib_tag=se&keywords=ACCESSORY%2BT0%2BWEAR&qid=1763223190&sprefix=accessory%2Bt0%2Bwear%2Caps%2C384&sr=8-6-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&th=1&linkCode=ll1&tag=farid0c4-20&linkId=513dd2d2e5cc5b3c9081dca8252f4252&language=en_US&ref_=as_li_ss_tl" class="product-link" target="_blank">View Product</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="add-product-section">
+            <button class="add-product-btn" id="show-form-btn">
+                <span class="plus-icon">+</span> Add Affiliate Link
+            </button>
+            
+            <div class="add-link-form" id="add-link-form">
+                <h3>Add New Affiliate Link</h3>
+                <div class="form-group">
+                    <label for="product-title">Product Title</label>
+                    <input type="text" id="product-title" placeholder="Enter product title">
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Product Description</label>
+                    <textarea id="product-description" placeholder="Enter product description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="affiliate-link">Affiliate Link</label>
+                    <input type="text" id="affiliate-link" placeholder="Paste your affiliate link here">
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select id="product-category">
+                        <option value="tech">Tech</option>
+                        <option value="clothes">Clothes</option>
+                        <option value="books">Books</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="original-price">Original Price</label>
+                    <input type="text" id="original-price" placeholder="Enter original price (e.g., $49.99)">
+                </div>
+                <div class="form-group">
+                    <label for="discount-percent">Discount Percentage</label>
+                    <input type="number" id="discount-percent" placeholder="Enter discount percentage" min="0" max="100" value="10">
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-btn" id="cancel-form-btn">Cancel</button>
+                    <button class="submit-btn" id="submit-product-btn">Add Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                
+                // Update active category button
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show/hide products based on category
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add product functionality
+        const showFormBtn = document.getElementById('show-form-btn');
+        const addLinkForm = document.getElementById('add-link-form');
+        const cancelFormBtn = document.getElementById('cancel-form-btn');
+        const submitProductBtn = document.getElementById('submit-product-btn');
+
+        showFormBtn.addEventListener('click', function() {
+            addLinkForm.classList.add('active');
+        });
+
+        cancelFormBtn.addEventListener('click', function() {
+            addLinkForm.classList.remove('active');
+        });
+
+        // Function to extract product image from Amazon link
+        function extractImageFromAmazonLink(link) {
+            // For demo purposes, we'll use placeholder images
+            // In a real implementation, you would use Amazon Product Advertising API
+            const category = document.getElementById('product-category').value;
+            
+            // Return appropriate placeholder based on category
+            const placeholderImages = {
+                tech: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                clothes: 'https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                books: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                accessories: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80',
+                other: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80'
+            };
+            
+            return placeholderImages[category] || placeholderImages.other;
+        }
+
+        submitProductBtn.addEventListener('click', function() {
+            const title = document.getElementById('product-title').value;
+            const description = document.getElementById('product-description').value;
+            const link = document.getElementById('affiliate-link').value;
+            const category = document.getElementById('product-category').value;
+            const originalPrice = document.getElementById('original-price').value;
+            const discountPercent = document.getElementById('discount-percent').value;
+            
+            if (!title || !description || !link || !originalPrice || !discountPercent) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Calculate discounted price
+            const priceValue = parseFloat(originalPrice.replace('$', '').replace(',', ''));
+            const discountedPrice = (priceValue * (1 - (parseInt(discountPercent) / 100))).toFixed(2);
+            
+            // Get image based on affiliate link (placeholder for demo)
+            const imageUrl = extractImageFromAmazonLink(link);
+            
+            // Create new product card
+            const productsGrid = document.querySelector('.products-grid');
+            const newProduct = document.createElement('div');
+            newProduct.className = 'product-card';
+            newProduct.setAttribute('data-category', category);
+            newProduct.innerHTML = `
+                <div class="discount-badge">${discountPercent}% OFF</div>
+                <img src="${imageUrl}" alt="${title}" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">${title}</h3>
+                    <p class="product-description">${description}</p>
+                    <div class="product-price">
+                        <span class="original-price">${originalPrice}</span>
+                        <span class="discounted-price">$${discountedPrice}</span>
+                    </div>
+                    <a href="${link}" class="product-link" target="_blank">View Product</a>
+                </div>
+            `;
+            
+            productsGrid.appendChild(newProduct);
+            
+            // Reset form and hide it
+            document.getElementById('product-title').value = '';
+            document.getElementById('product-description').value = '';
+            document.getElementById('affiliate-link').value = '';
+            document.getElementById('original-price').value = '';
+            document.getElementById('discount-percent').value = '10';
+            addLinkForm.classList.remove('active');
+            
+            alert('Product added successfully!');
+        });
+    </script>
+</body>
+</html>
